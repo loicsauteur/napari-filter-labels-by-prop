@@ -1,0 +1,21 @@
+[workspace]
+authors = ["Loïc Sauteur <loic.sauteur@unibas.ch>"]
+channels = ['conda-forge']
+name = "napari-filter-labels-by-prop"
+platforms = ['osx-arm64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = "3.12.*"
+magicgui = ">=0.10.2,<0.11"
+pyqt6 = ">=6.11.0,<7"
+napari = ">=0.7.0,<8"
+numpy = ">=2.5.5,<3"
+scikit-image = ">=0.26.0,<0.27"
+matplotlib = ">=3.11.2,<4"
+pre-commit = ">=4.7.0,<5"
+
+[pypi-dependencies]
+napari-filter-labels-by-prop = { path = ".", editable = true }
