@@ -18,4 +18,4 @@ matplotlib = ">=3.11.2,<4"
 pre-commit = ">=4.7.0,<5"
 
 [pypi-dependencies]
-napari-filter-labels-by-prop = { path = ".", editable = true }
+napari-filter-labels-by-prop = { path = "..", editable = true }

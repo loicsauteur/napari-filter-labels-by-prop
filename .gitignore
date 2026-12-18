@@ -84,4 +84,6 @@ venv/
 **/_version.py
 # pixi environments
 .pixi/*
+pixi_env/.pixi/*
 !.pixi/config.toml
+!pixi_env/.pixi/config.toml
