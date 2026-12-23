@@ -31,9 +31,14 @@ class DoubleSlider(QSlider):
         )
 
     def setValue(self, value):
-        super().setValue(
-            int((value - self._min_value) / self._value_range * self._max_int)
+        position = int(
+            (value - self._min_value) / self._value_range * self._max_int
         )
+        # QSlider takes a 32-bit int, so a position outside the slider
+        # range can overflow before QSlider can clamp it. Clamp it here,
+        # as a value outside [min, max] is held at the nearest limit.
+        position = min(max(position, 0), self._max_int)
+        super().setValue(position)
 
     def setMinimum(self, value):
         if value > self._max_value:

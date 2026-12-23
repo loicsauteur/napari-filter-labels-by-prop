@@ -88,3 +88,15 @@ def test_negative_range(qtbot):
     slider.setMaximum(-1.0)
     slider.setValue(-4.4)
     nt.assert_almost_equal(slider.value(), -4.4, decimal=2)
+
+
+def test_set_value_outside_range_with_large_values(qtbot):
+    # A single label with an area larger than about 4300 pixels makes the
+    # two filter sliders briefly hold ranges that do not overlap. Setting a
+    # value from the other range used to overflow the 32-bit Qt position.
+    slider = DoubleSlider()
+    slider.setRange(1_500_000, 1_500_000)
+    slider.setValue(1.0)
+    nt.assert_almost_equal(slider.value(), 1_499_999.9, decimal=3)
+    nt.assert_almost_equal(slider.minimum(), 1_499_999.9, decimal=3)
+    nt.assert_almost_equal(slider.maximum(), 1_500_000.1, decimal=3)
